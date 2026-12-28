@@ -38,16 +38,20 @@ The app doesn't update itself on Linux, so new versions come from bumping this t
 3. Build and lint:
 
    ```sh
-   ./xbps-src pkg claude-desktop      # add -f to rebuild the same version
+   ./xbps-src -I pkg claude-desktop   # add -f to rebuild the same version
    xlint srcpkgs/claude-desktop/template
    ```
+
+   `-I` skips the dependency step. Without it, xbps-src compiles qemu from source
+   whenever Void's repo has a newer qemu than this branch's template. Packages
+   land in `hostdir/binpkgs/<branch>/nonfree`.
 
 4. Check what upstream changed (next section).
 5. Commit as `claude-desktop: update to <version>.`
 6. Installing needs the user's sudo password, so give them the command:
 
    ```sh
-   sudo xbps-install -u --repository=/mnt/ssd/void-packages/hostdir/binpkgs/nonfree claude-desktop
+   sudo xbps-install -u --repository=/mnt/ssd/void-packages/hostdir/binpkgs/claude-desktop/nonfree claude-desktop
    ```
 
    They then have to quit and reopen the app.
@@ -96,7 +100,7 @@ ls "$x/usr/lib/claude-desktop/resources/bin/ccd"
   directory. aarch64 needs no links.
 - **Host tools:** this machine has no `bsdtar` or `zstd`, so `.xbps` files can't be
   unpacked directly. List them with
-  `xbps-query -i --repository=hostdir/binpkgs/nonfree -Rf claude-desktop`.
+  `xbps-query -i --repository=hostdir/binpkgs/claude-desktop/nonfree -Rf claude-desktop`.
 
 ## Runtime setup (not part of the package)
 
